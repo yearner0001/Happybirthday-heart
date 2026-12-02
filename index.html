@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday! 🎂</title>
+<style>
+:root{
+  --bg:#fff1f4; --text:#4a2a35; --muted:#9a6b79; --accent:#e05577;
+  --env:#f4b6c5; --env-dark:#e99aae; --paper:#fffdf8; --paper-text:#4a2a35;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#2a1620; --text:#f6dde4; --muted:#c79aa8; --accent:#ff7fa0;
+    --env:#b9566f; --env-dark:#9a4258; --paper:#fff6ea; --paper-text:#4a2a35;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#2a1620; --text:#f6dde4; --muted:#c79aa8; --accent:#ff7fa0;
+  --env:#b9566f; --env-dark:#9a4258; --paper:#fff6ea; --paper-text:#4a2a35;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+h1{font-size:clamp(1.5rem,6vw,2.2rem);margin:0 0 4px;text-align:center}
+.hint{color:var(--muted);font-size:.95rem;margin:0 0 12px;text-align:center;transition:opacity .4s}
+.stage{position:relative;width:min(92vw,340px);height:520px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.env{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:300px;height:200px;max-width:88vw}
+.back{position:absolute;inset:0;background:var(--env-dark);border-radius:8px}
+.flap{position:absolute;top:0;left:0;width:100%;height:55%;background:var(--env);
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease,z-index 0s .3s;z-index:4;
+  filter:brightness(.95)}
+.pocket{position:absolute;inset:0;background:var(--env);z-index:3;border-radius:8px;
+  clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.letter{position:absolute;left:50%;bottom:12px;width:90%;height:86%;transform:translateX(-50%);
+  background:var(--paper);color:var(--paper-text);border-radius:6px;z-index:2;
+  box-shadow:0 2px 10px rgba(0,0,0,.15);padding:18px 20px;box-sizing:border-box;overflow:hidden;
+  transition:transform .8s ease .5s,height .8s ease,width .8s ease}
+.letter .msg{opacity:0;transition:opacity .6s ease 1.4s}
+.letter h2{margin:0 0 10px;font-size:1.3rem;color:var(--accent)}
+.letter p{margin:0 0 10px;line-height:1.55;font-size:1rem}
+.sign{text-align:right;font-style:italic}
+.heart{position:absolute;top:50%;left:50%;transform:translate(-50%,-30%);z-index:5;font-size:34px;
+  transition:opacity .3s,transform .3s}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .letter{transform:translateX(-50%) translateY(-70px)}
+.open .heart{opacity:0;pointer-events:none}
+.read .letter{z-index:6;width:100%;height:400px;transform:translateX(-50%) translateY(-110px);overflow:auto}
+.read .letter .msg{opacity:1}
+.open .hint{opacity:0}
+.fall{position:fixed;top:-30px;font-size:22px;pointer-events:none;animation:fall linear forwards;z-index:10}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<h1>🎉 Happy Birthday HEART! 🎉</h1>
+<p class="hint" id="hint">open 💌</p>
+<div class="stage" id="stage" role="button" tabindex="0" aria-label="Buksan ang sobre">
+  <div class="env">
+    <div class="back"></div>
+    <div class="letter">
+      <div class="msg">
+        <h2 id="to"></h2>
+        <div id="body"></div>
+        <p class="sign" id="from"></p>
+      </div>
+    </div>
+    <div class="pocket"></div>
+    <div class="flap"></div>
+    <div class="heart">❤️</div>
+  </div>
+</div>
+<script>
+// ✏️ Palitan dito ang pangalan at mensahe
+var TO = "Hi  heart";
+var FROM = "— yearner";
+var MESSAGE = [
+  "HI, know na hindi na tayo tulad ng dati, and things are different between us now, pero hindi ibig sabihin nun na makakalimutan ko na ang special day mo. Despite everything that happened between us, I still want to be one of the people who wishes you happiness on your birthday..",
+  "I just want you to know na kahit hindi na ako kasama sa buhay mo tulad ng dati, I still genuinely wish you nothing but the best. I hope life treats you kindly, and I hope you achieve everything you've been dreaming of. Sana lagi kang healthy, safe, happy, and surrounded by people who truly love and appreciate you. You deserve all the beautiful things life has to offer.",
+  "Honestly, hindi ko maikakaila na mahal na mahal pa rin kita. May mga pagkakataon na namimiss ko pa rin lahat tungkol sa atin. Yung mga simpleng conversations, tawanan, kulitan, good mornings, good nights, and all those little things na dati normal lang pero ngayon memories na lang. Sometimes I wish things had turned out differently, but I know that life doesn't always go the way we want it to.",
+   "I also want to say thank you. Thank you for becoming part of my life, for the memories, for the happiness you gave me, and for all the moments na naging masaya ako dahil nandiyan ka. Kahit hindi naging perfect ang relationship natin, I will never regret loving you. You were once my happiness, and a part of me will always be grateful that I got to experience that kind of love with you.",
+    "I'm sorry for all the times na nasaktan kita, sa mga pagkukulang ko, at sa mga pagkakataong hindi ko naiparamdam sa'yo kung gaano ka kahalaga sa akin. I know that saying sorry won't change what happened, but I hope someday you'll understand that I never wanted things to end up this way.",
+     "I don't want to ruin your special day by making you feel sad or reminding you of the past. I just want you to enjoy your birthday and smile as much as you can. I hope this new chapter of your life brings you peace, genuine happiness, success, and the love that you deserve.",
+  "And lastly, even if I don't have the same place in your life anymore, please know that I'm still silently rooting for you. I'll always wish for your happiness, even if I'm no longer the person who gets to make you smile.",
+  "Happy birthday once again. Take care of yourself always. I love you, and I hope life gives you every reason to be happy. ❤️",
+];
+
+document.getElementById("to").textContent = TO;
+document.getElementById("from").textContent = FROM;
+var body = document.getElementById("body");
+MESSAGE.forEach(function(t){var p=document.createElement("p");p.textContent=t;body.appendChild(p)});
+
+var stage = document.getElementById("stage");
+var state = 0;
+function confetti(){
+  var e=["🎈","🎉","🎂","✨","💖","🎁"];
+  for(var i=0;i<24;i++){
+    var s=document.createElement("span");
+    s.className="fall";
+    s.textContent=e[i%e.length];
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=(3+Math.random()*3)+"s";
+    s.style.animationDelay=(Math.random()*1.2)+"s";
+    document.body.appendChild(s);
+    setTimeout(function(n){n.remove()},8000,s);
+  }
+}
+function toggle(){
+  if(state===0){
+    state=1; stage.classList.add("open");
+    setTimeout(function(){stage.classList.add("read");confetti();state=2},900);
+  } else if(state===2){
+    stage.classList.remove("read");
+    setTimeout(function(){stage.classList.remove("open");document.getElementById("hint").style.opacity=1;state=0},700);
+    state=3;
+  }
+}
+stage.addEventListener("click",toggle);
+stage.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
+</script>
+</body>
+</html>
